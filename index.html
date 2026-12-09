@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ALI JAGIRANI // Offensive Security & Cyber Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Orbitron:wght@600;800;900&display=swap" rel="stylesheet">
+  <!-- CSS File Link -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="matrix-canvas"></canvas>
+  <div class="scanlines"></div>
+
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand">
+        <span class="status-dot"></span>
+        ALI<span>//</span>SEC
+      </a>
+      <nav>
+        <ul>
+          <li><a href="#about">profile</a></li>
+          <li><a href="#skills">arsenal</a></li>
+          <li><a href="#projects">exploits_labs</a></li>
+          <li><a href="#contact">comms</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO & INTERACTIVE TERMINAL -->
+    <section class="hero" id="about">
+      <div>
+        <div class="badge">[!] ROOT ACCESS GRANTED // CYBER SECURITY STUDENT</div>
+        <h1 class="glitch-title">ALI JAGIRANI</h1>
+        <p>
+          Cybersecurity Researcher, Penetration Testing Enthusiast, and Network Defense Student. Focused on identifying vulnerabilities, analyzing malware behavior, and securing critical digital infrastructure.
+        </p>
+        <div class="hero-buttons">
+          <a href="#projects" class="btn btn-primary">VIEW SECURITY LABS</a>
+          <a href="#contact" class="btn btn-outline">ENCRYPTED CONTACT</a>
+        </div>
+      </div>
+
+      <div class="terminal-window">
+        <div class="terminal-bar">
+          <div class="win-dots"><span></span><span></span><span></span></div>
+          <span>ali@kali-redteam:~</span>
+          <span>BASH</span>
+        </div>
+        <div class="terminal-body" id="terminal-body">
+          <div class="term-line"><span class="term-prompt">ali@kali:~$</span> ./init_profile.sh</div>
+          <div class="term-output">
+            [+] Operator: Ali Jagirani<br>
+            [+] Role: Cybersecurity Student & Red Team Learner<br>
+            [+] Contact: alijagirani70@gmail.com<br>
+            [+] Type <strong>help</strong> or click a command below to inspect system.
+          </div>
+        </div>
+        <div class="quick-cmds">
+          <button class="cmd-chip" onclick="runCmd('whoami')">whoami</button>
+          <button class="cmd-chip" onclick="runCmd('skills')">skills</button>
+          <button class="cmd-chip" onclick="runCmd('projects')">projects</button>
+          <button class="cmd-chip" onclick="runCmd('contact')">contact</button>
+          <button class="cmd-chip" onclick="runCmd('clear')">clear</button>
+        </div>
+        <div class="terminal-input-row">
+          <span class="term-prompt">ali@kali:~$</span>
+          <input type="text" id="terminal-input" placeholder="Enter command (e.g., help, whoami)..." autocomplete="off" />
+        </div>
+      </div>
+    </section>
+
+    <!-- TECHNICAL ARSENAL -->
+    <section id="skills">
+      <div class="section-header">
+        <span>01 //</span>
+        <h2>TECHNICAL ARSENAL</h2>
+      </div>
+      <div class="grid-3">
+        <div class="cyber-card">
+          <h3>[ Offensive Security ]</h3>
+          <div class="skill-item">
+            <div class="skill-label"><span>Web App Pentesting (OWASP)</span><span>90%</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="width: 90%;"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-label"><span>Network Scanning & Recon</span><span>92%</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="width: 92%;"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-label"><span>Vulnerability Assessment</span><span>85%</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="width: 85%;"></div></div>
+          </div>
+        </div>
+
+        <div class="cyber-card">
+          <h3>[ Tools & Frameworks ]</h3>
+          <div class="skill-item">
+            <div class="skill-label"><span>Kali Linux / Nmap / Wireshark</span><span>94%</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="width: 94%;"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-label"><span>Burp Suite / Metasploit</span><span>86%</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="width: 86%;"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-label"><span>SIEM & Log Analysis</span><span>80%</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="width: 80%;"></div></div>
+          </div>
+        </div>
+
+        <div class="cyber-card">
+          <h3>[ Scripting & Dev ]</h3>
+          <div class="skill-item">
+            <div class="skill-label"><span>Python Security Automation</span><span>88%</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="width: 88%;"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-label"><span>Bash & Linux Internals</span><span>89%</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="width: 89%;"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-label"><span>HTML / CSS / JS Security</span><span>84%</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="width: 84%;"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS & LABS -->
+    <section id="projects">
+      <div class="section-header">
+        <span>02 //</span>
+        <h2>SECURITY LABS & PROJECTS</h2>
+      </div>
+
+      <div class="filter-bar">
+        <button class="filter-btn active" onclick="filterProjects('all', this)">ALL_MODULES</button>
+        <button class="filter-btn" onclick="filterProjects('network', this)">NETWORK_SEC</button>
+        <button class="filter-btn" onclick="filterProjects('webapp', this)">WEB_EXPLOITS</button>
+        <button class="filter-btn" onclick="filterProjects('python', this)">PYTHON_TOOLS</button>
+      </div>
+
+      <div class="grid-3" id="project-grid">
+        <div class="cyber-card project-card" data-category="network python">
+          <h3>Multi-Threaded Port & Vuln Scanner</h3>
+          <p class="card-desc">
+            Custom Python reconnaissance tool built to enumerate open TCP ports, grab service banners, and flag outdated protocols.
+          </p>
+          <div class="tag-list">
+            <span class="tag">Python</span>
+            <span class="tag">Sockets</span>
+            <span class="tag">Recon</span>
+          </div>
+        </div>
+
+        <div class="cyber-card project-card" data-category="webapp">
+          <h3>OWASP Top 10 Vulnerable Lab</h3>
+          <p class="card-desc">
+            Simulated vulnerable web environment demonstrating SQL Injection, Reflected XSS, and CSRF exploitation & mitigation.
+          </p>
+          <div class="tag-list">
+            <span class="tag">Burp Suite</span>
+            <span class="tag">SQLi</span>
+            <span class="tag">XSS</span>
+          </div>
+        </div>
+
+        <div class="cyber-card project-card" data-category="network">
+          <h3>Packet Sniffer & ARP Spoof Detector</h3>
+          <p class="card-desc">
+            Real-time local network traffic monitor that detects suspicious ARP table anomalies and potential Man-in-the-Middle attacks.
+          </p>
+          <div class="tag-list">
+            <span class="tag">Scapy</span>
+            <span class="tag">Wireshark</span>
+            <span class="tag">Blue Team</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact">
+      <div class="section-header">
+        <span>03 //</span>
+        <h2>ESTABLISH ENCRYPTED COMMS</h2>
+      </div>
+      <div class="contact-grid">
+        <div class="cyber-card">
+          <h3>Direct Channel</h3>
+          <p class="card-desc">
+            Available for cybersecurity internships, CTF collaborations, bug bounty discussions, and junior security analyst roles.
+          </p>
+          <div class="email-box">
+            <span id="email-text" class="highlight-email">alijagirani70@gmail.com</span>
+            <button class="btn btn-outline btn-sm" onclick="copyEmail()">COPY EMAIL</button>
+          </div>
+          <p id="copy-status" class="status-msg"></p>
+        </div>
+
+        <div class="cyber-card">
+          <form onsubmit="sendMail(event)">
+            <div class="form-group">
+              <label>SENDER_ALIAS</label>
+              <input type="text" id="sender-name" placeholder="Enter your name" required />
+            </div>
+            <div class="form-group">
+              <label>SUBJECT_HEADER</label>
+              <input type="text" id="mail-subject" placeholder="Internship / Collaboration / Inquiry" required />
+            </div>
+            <div class="form-group">
+              <label>ENCRYPTED_PAYLOAD</label>
+              <textarea id="mail-body" rows="4" placeholder="Write your message here..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">TRANSMIT MESSAGE</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    [ SYSTEM STATUS: SECURE ] // Designed & Coded by ALI JAGIRANI (alijagirani70@gmail.com)
+  </footer>
+
+  <!-- JavaScript File Link -->
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,535 @@
+:root {
+  --bg-dark: #050507;
+  --bg-panel: rgba(14, 10, 14, 0.88);
+  --crimson: #ff1e38;
+  --crimson-bright: #ff3b52;
+  --crimson-dim: #7a0918;
+  --crimson-glow: rgba(255, 30, 56, 0.35);
+  --text-main: #f1f1f5;
+  --text-muted: #9898a6;
+  --border-red: rgba(255, 30, 56, 0.4);
+  --grid-color: rgba(255, 30, 56, 0.06);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  font-family: 'Fira Code', monospace;
+  line-height: 1.6;
+  overflow-x: hidden;
+  background-image:
+    linear-gradient(var(--grid-color) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+/* Matrix Rain Background Canvas */
+#matrix-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+  opacity: 0.22;
+  pointer-events: none;
+}
+
+/* CRT Scanlines Overlay */
+.scanlines {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: linear-gradient(
+    rgba(18, 16, 16, 0) 50%,
+    rgba(0, 0, 0, 0.32) 50%
+  );
+  background-size: 100% 4px;
+  z-index: 999;
+  pointer-events: none;
+}
+
+/* Navigation Bar */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(5, 5, 7, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-red);
+  box-shadow: 0 4px 20px rgba(255, 30, 56, 0.12);
+}
+
+.nav-container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 1rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.brand {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 900;
+  font-size: 1.25rem;
+  color: var(--text-main);
+  text-decoration: none;
+  letter-spacing: 2px;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.brand span {
+  color: var(--crimson);
+  text-shadow: 0 0 10px var(--crimson-glow);
+}
+
+.status-dot {
+  width: 10px;
+  height: 10px;
+  background: var(--crimson);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--crimson);
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.85); }
+}
+
+nav ul {
+  display: flex;
+  list-style: none;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+nav a {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.88rem;
+  transition: 0.25s;
+}
+
+nav a:hover {
+  color: var(--crimson-bright);
+  text-shadow: 0 0 8px var(--crimson-glow);
+}
+
+nav a::before {
+  content: "./";
+  color: var(--crimson);
+}
+
+/* Main Layout */
+main {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 5rem;
+}
+
+section {
+  margin-bottom: 5rem;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid var(--border-red);
+  padding-bottom: 0.6rem;
+}
+
+.section-header h2 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.5rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--text-main);
+}
+
+.section-header span {
+  color: var(--crimson);
+  font-weight: 700;
+}
+
+/* Hero Section */
+.hero {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 2.5rem;
+  align-items: center;
+  padding: 2.5rem 0;
+}
+
+.badge {
+  display: inline-block;
+  background: rgba(255, 30, 56, 0.12);
+  border: 1px solid var(--crimson);
+  color: var(--crimson-bright);
+  padding: 0.35rem 0.85rem;
+  font-size: 0.8rem;
+  margin-bottom: 1.2rem;
+  letter-spacing: 1px;
+}
+
+.glitch-title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(2.1rem, 4.5vw, 3.4rem);
+  font-weight: 900;
+  line-height: 1.15;
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+  text-shadow: 2px 0 var(--crimson), -2px 0 #4a040e;
+}
+
+.hero p {
+  color: var(--text-muted);
+  font-size: 0.98rem;
+  margin-bottom: 1.8rem;
+  max-width: 580px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* Buttons */
+.btn {
+  padding: 0.8rem 1.4rem;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid var(--crimson);
+  transition: all 0.25s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.btn-primary {
+  background: var(--crimson);
+  color: #fff;
+  box-shadow: 0 0 18px var(--crimson-glow);
+}
+
+.btn-primary:hover {
+  background: var(--crimson-bright);
+  transform: translateY(-2px);
+  box-shadow: 0 0 28px rgba(255, 30, 56, 0.65);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--crimson-bright);
+}
+
+.btn-outline:hover {
+  background: rgba(255, 30, 56, 0.15);
+  transform: translateY(-2px);
+}
+
+.btn-sm {
+  padding: 0.4rem 0.8rem;
+  font-size: 0.78rem;
+}
+
+.btn-full {
+  width: 100%;
+  justify-content: center;
+}
+
+/* Interactive Terminal Window */
+.terminal-window {
+  background: var(--bg-panel);
+  border: 1px solid var(--crimson);
+  box-shadow: 0 0 30px rgba(255, 30, 56, 0.18);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.terminal-bar {
+  background: #14090c;
+  padding: 0.65rem 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border-red);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.win-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.win-dots span {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--crimson-dim);
+}
+
+.win-dots span:first-child {
+  background: var(--crimson);
+}
+
+.terminal-body {
+  padding: 1.2rem;
+  height: 310px;
+  overflow-y: auto;
+  font-size: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.term-line {
+  word-break: break-word;
+}
+
+.term-prompt {
+  color: var(--crimson-bright);
+  font-weight: 700;
+}
+
+.term-output {
+  color: #d4d4dc;
+  padding-left: 0.5rem;
+  border-left: 2px solid var(--crimson-dim);
+}
+
+.terminal-input-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.2rem;
+  background: rgba(20, 8, 12, 0.95);
+  border-top: 1px solid var(--border-red);
+}
+
+.terminal-input-row input {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text-main);
+  font-family: 'Fira Code', monospace;
+  font-size: 0.88rem;
+  width: 100%;
+}
+
+.quick-cmds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  padding: 0.65rem 1.2rem;
+  background: #0b0709;
+  border-top: 1px solid rgba(255, 30, 56, 0.2);
+}
+
+.cmd-chip {
+  background: rgba(255, 30, 56, 0.12);
+  border: 1px solid var(--border-red);
+  color: var(--crimson-bright);
+  font-family: 'Fira Code', monospace;
+  font-size: 0.75rem;
+  padding: 0.25rem 0.6rem;
+  cursor: pointer;
+  border-radius: 3px;
+  transition: 0.2s;
+}
+
+.cmd-chip:hover {
+  background: var(--crimson);
+  color: #fff;
+}
+
+/* Cards & Grids */
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 1.5rem;
+}
+
+.cyber-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-red);
+  padding: 1.5rem;
+  position: relative;
+  transition: 0.3s;
+}
+
+.cyber-card:hover {
+  border-color: var(--crimson);
+  box-shadow: 0 0 22px rgba(255, 30, 56, 0.22);
+  transform: translateY(-4px);
+}
+
+.cyber-card h3 {
+  color: var(--crimson-bright);
+  margin-bottom: 0.8rem;
+  font-size: 1.1rem;
+}
+
+.card-desc {
+  color: var(--text-muted);
+  font-size: 0.88rem;
+}
+
+/* Skill Bars */
+.skill-item {
+  margin-bottom: 1rem;
+}
+
+.skill-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.84rem;
+  margin-bottom: 0.35rem;
+}
+
+.skill-bar {
+  width: 100%;
+  height: 7px;
+  background: #1a1115;
+  border: 1px solid rgba(255, 30, 56, 0.25);
+  overflow: hidden;
+}
+
+.skill-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--crimson-dim), var(--crimson-bright));
+  box-shadow: 0 0 10px var(--crimson);
+}
+
+/* Project Tags & Filters */
+.filter-bar {
+  display: flex;
+  gap: 0.7rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  background: transparent;
+  border: 1px solid var(--border-red);
+  color: var(--text-muted);
+  padding: 0.45rem 1rem;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.filter-btn.active, .filter-btn:hover {
+  background: var(--crimson);
+  color: #fff;
+  border-color: var(--crimson);
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 1rem 0;
+}
+
+.tag {
+  font-size: 0.75rem;
+  padding: 0.2rem 0.55rem;
+  background: rgba(255, 30, 56, 0.12);
+  border: 1px solid rgba(255, 30, 56, 0.35);
+  color: var(--crimson-bright);
+}
+
+/* Contact Section */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 2rem;
+}
+
+.email-box {
+  background: rgba(255, 30, 56, 0.08);
+  border: 1px dashed var(--crimson);
+  padding: 1rem;
+  margin: 1.2rem 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.highlight-email {
+  color: var(--crimson-bright);
+  font-weight: 700;
+}
+
+.status-msg {
+  color: #4ade80;
+  font-size: 0.8rem;
+  min-height: 1.2rem;
+}
+
+.form-group {
+  margin-bottom: 1rem;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--crimson-bright);
+  margin-bottom: 0.35rem;
+}
+
+.form-group input, .form-group textarea {
+  width: 100%;
+  background: #0a080b;
+  border: 1px solid var(--border-red);
+  color: var(--text-main);
+  padding: 0.75rem;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.88rem;
+  outline: none;
+}
+
+.form-group input:focus, .form-group textarea:focus {
+  border-color: var(--crimson);
+  box-shadow: 0 0 12px rgba(255, 30, 56, 0.25);
+}
+
+footer {
+  text-align: center;
+  padding: 2rem 1rem;
+  border-top: 1px solid var(--border-red);
+  color: var(--text-muted);
+  font-size: 0.82rem;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 860px) {
+  .hero, .contact-grid {
+    grid-template-columns: 1fr;
+  }
+}
